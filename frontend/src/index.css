@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-base-100 text-base-content antialiased;
+}
+
+/* Signature motif: corner brackets that frame an element like a camera focus. */
+.focus-frame {
+  position: relative;
+}
+.focus-frame::before,
+.focus-frame::after,
+.focus-frame > .fb-tl,
+.focus-frame > .fb-br {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: theme('colors.primary');
+  pointer-events: none;
+}
+.focus-frame::before {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.focus-frame::after {
+  top: 8px;
+  right: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+.focus-frame > .fb-tl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 2px solid theme('colors.primary');
+  border-left: 2px solid theme('colors.primary');
+}
+.focus-frame > .fb-br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid theme('colors.primary');
+  border-right: 2px solid theme('colors.primary');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan {
+    animation: none !important;
+  }
+}
